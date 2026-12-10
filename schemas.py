@@ -16,7 +16,7 @@ so both halves of the pipeline import the same definitions.
 
 from __future__ import annotations
 
-from datetime import date, datetime
+from datetime import date, datetime,time
 from enum import Enum
 from typing import Optional
 from uuid import UUID
@@ -105,6 +105,8 @@ class TripIntent(BaseModel):
     travel_date: date
     return_date: Optional[date] = None
     budget_max_inr: Optional[float] = Field(None, ge=0)
+    depart_after: Optional[time] = None    # earliest acceptable departure, e.g. 06:00
+    depart_before: Optional[time] = None   # latest acceptable departure, e.g. 12:00
     passengers: PassengerInfo
     raw_transcript: str
 
