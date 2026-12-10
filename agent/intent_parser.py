@@ -22,6 +22,8 @@ Return ONLY valid JSON (no markdown fences, no prose) with exactly this shape:
   "travel_date": "YYYY-MM-DD",
   "return_date": "YYYY-MM-DD" or null,
   "budget_max_inr": <number> or null,
+  "depart_after": "HH:MM" or null,
+  "depart_before": "HH:MM" or null,
   "passengers": {{"adults": <int>, "children": <int>, "infants": <int>}}
 }}
 
@@ -29,7 +31,7 @@ Today's date is {today}. Resolve relative dates ("tomorrow", "next Friday") to
 actual calendar dates. If a field truly cannot be determined, use null (for
 optional fields) or your best reasonable default (1 adult passenger if
 unspecified).
-
+For time preferences, use 24-hour HH:MM. "Morning" = depart_after 05:00 and depart_before 12:00; "afternoon" = 12:00 to 17:00; "evening" = 17:00 to 21:00; "night" = 21:00 to 05:00; "after 6pm" = depart_after 18:00 only. If no time is mentioned, use null for both.
 Transcript: "{transcript}"
 """
 
@@ -63,6 +65,8 @@ def parse_intent(transcript: str, session_id: uuid.UUID | None = None) -> TripIn
                 travel_date=raw["travel_date"],
                 return_date=raw.get("return_date"),
                 budget_max_inr=raw.get("budget_max_inr"),
+                depart_after=raw.get("depart_after"),
+                depart_before=raw.get("depart_before"),
                 passengers=PassengerInfo(**raw.get("passengers", {"adults": 1})),
                 raw_transcript=transcript,
             )
